@@ -517,13 +517,13 @@ function renderCmp(){
 }
 const slug = id => id.replace('CPT ','').replace('/','-');
 function renderFor(){
-  document.getElementById('for-cnt').textContent = `${FOR.length} foraje · ${n0(FOR.reduce((s,f)=>s+f.adancime,0))} m · fișe manuscrise transcrise`;
+  document.getElementById('for-cnt').textContent = `${FOR.length} foraje · ${n0(FOR.reduce((s,f)=>s+f.adancime,0))} m · fișe primare GEOSOND (GEO5), carotaj continuu`;
   document.getElementById('for-grid').innerHTML = FOR.map(f => `<a class="card" href="#/foraj/${f.id}">
      <div class="img"><img src="fise/t_${f.id}.jpg" alt="Fișa forajului ${f.id}"><span class="tag">Foraj ${f.id}</span></div>
      <div class="body"><div class="t">${f.id} <span class="zone-tag">${n0(f.adancime)} m</span></div>
      <div class="m"><span>${fmtDate(f.data)}</span><span>${f.strate.length} straturi</span></div>
      <div class="strata">${litBar(f)}</div>
-     <div class="w ${f.nh!=null?'has':''}">${f.nh!=null?`NH ${n2(f.nh)} m (după 12 h)`:'fișa nu consemnează apă'}</div></div></a>`).join('');
+     <div class="w ${f.nh!=null?'has':''}">${f.nh!=null?`NH stabilizat ${n2(f.nh)} m`:'fișa nu consemnează apă'} · ${f.probe.filter(p=>p[2]==='N').length} N + ${f.probe.filter(p=>p[2]==='T').length} T</div></div></a>`).join('');
   const used=new Set(FOR.flatMap(f=>f.strate.map(s=>s[2])));
   document.getElementById('lit-leg').innerHTML = Object.entries(D.litologie).filter(([k])=>used.has(k)).map(([k,v])=>`<span><i style="background:${v.culoare}"></i>${esc(v.nume)}</span>`).join('');
 }
@@ -543,7 +543,7 @@ function renderNotes(){
     `Interpretarea CPT: ${esc(M.ipoteze)}`,
     `Corecția citirilor la schimbarea tijelor: la fiecare pauză de avans (viteză &lt; 0,05 cm/s) se verifică ultima citire dinainte și prima de după; citirea e înlocuită prin interpolare liniară dacă q<sub>c</sub> &lt; 95 % sau f<sub>s</sub> &lt; 88 % din valoarea extrapolată din 4 citiri vecine. Valorile originale și corectate sunt listate în fișa fiecărui test.`,
     `CPT 6/1 a fost executat cu piezoconul de 15 cm² (u<sub>2</sub>); conul a rămas blocat în teren la 25,81 m prin frecare pe tije, iar exportul nu s-a salvat – datele au fost refăcute din fișierele brute Geo-Explorer, cu metoda verificată pe teste de referință ale aceluiași con. CPT 6/2 și 6/3: con electric de 10 cm² fără canal u<sub>2</sub>.`,
-    esc(S.cpt_pozitii), esc(S.cpt_proiectate), esc(S.turbine), esc(S.foraje)+' Pozițiile forajelor sunt considerate în centrul turbinelor (fișele nu au coordonate).', esc(S.cote), esc(S.animatie),
+    esc(S.cpt_pozitii), esc(S.cpt_proiectate), esc(S.turbine), esc(S.foraje)+' Pozițiile forajelor sunt considerate în centrul turbinelor (coordonatele nu sunt completate în fișe).', esc(S.cote), esc(S.animatie),
   ];
   document.getElementById('notes').innerHTML = it.map(x=>`<li>${x}</li>`).join('');
 }
@@ -664,25 +664,31 @@ function renderForDetail(id){
       <div class="pn"><a class="${prev?'':'dis'}" href="#/foraj/${prev?prev.id:''}">‹ ${prev?prev.id:''}</a><a class="${next?'':'dis'}" href="#/foraj/${next?next.id:''}">${next?next.id:''} ›</a></div></div>
     ${f.obs?`<div class="note">${esc(f.obs)}</div>`:''}
     <div class="meta">
-      <div class="kv"><span>Adâncime</span><b>${n2(f.adancime)} m</b><div class="sm">${f.strate.length} straturi în fișă</div></div>
+      <div class="kv"><span>Adâncime</span><b>${n2(f.adancime)} m</b><div class="sm">${f.strate.length} straturi · ${esc(f.metoda||'')}</div></div>
       <div class="kv water"><span>Apă subterană</span><b>${f.nh!=null?`NH ${n2(f.nh)} m`:'neconsemnată'}</b><div class="sm">${esc(f.nh_obs)}</div></div>
       <div class="kv"><span>Poziție (centrul turbinei)</span><b class="mono">${T.lat.toFixed(6)}, ${T.lon.toFixed(6)}</b><div class="sm">Stereo 70: X ${T.stereo70.E.toFixed(1)} · Y ${T.stereo70.N.toFixed(1)}</div></div>
       <div class="kv"><span>Cotă teren (DEM)</span><b>≈ ${n1(T.cota_dem)} m</b><div class="sm">Copernicus GLO-30, orientativ</div></div>
       <div class="kv"><span>CPT ale turbinei</span><b>${cp.map(c=>`<a href="#/cpt/${c.slug}">${esc(c.id)}</a>`).join(', ')||'de executat'}</b><div class="sm">${PLAN.filter(p=>p.turbina===f.turbina).length} proiectate</div></div>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-      <div class="panel"><h3>Stratificația (fișa de teren) <span class="n">adâncimi în m</span></h3><div class="in">${forajSVG(f,f.adancime,{axis:true,W:420,labels:true})}</div></div>
+      <div class="panel"><h3>Stratificația (fișa primară) <span class="n">adâncimi în m</span></h3><div class="in">${forajSVG(f,f.adancime,{axis:true,W:420,labels:true})}</div></div>
       <div>
-        <div class="panel"><h3>Straturi</h3><div class="tblwrap" style="border:0"><table class="tbl"><thead><tr><th>De la</th><th>Până la</th><th>Descriere (transcrisă din fișă)</th></tr></thead><tbody>
+        <div class="panel"><h3>Straturi</h3><div class="tblwrap" style="border:0"><table class="tbl"><thead><tr><th>De la</th><th>Până la</th><th>Descriere (fișa primară)</th></tr></thead><tbody>
           ${f.strate.map(([de,la,k,d])=>`<tr><td class="num">${n2(de)}</td><td class="num">${n2(la)}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${D.litologie[k].culoare};margin-right:6px;vertical-align:-1px"></span>${esc(d)}</td></tr>`).join('')}</tbody></table></div></div>
-        <div class="panel" style="margin-top:16px"><h3>Probe (adâncimi în m, notațiile din fișă)</h3><div class="in" style="font-size:13.5px">${Object.entries(f.probe).map(([k,v])=>`<div style="margin:4px 0"><b class="mono">${k}:</b> ${esc(v)}</div>`).join('')}${f.spt.length?`<div style="margin-top:8px"><b>SPT:</b> ${f.spt.map(s=>`${n2(s.de)}–${n2(s.la)} m: ${esc(s.lovituri)} lovituri`).join('; ')}</div>`:''}<p class="src">Semnificația literelor (T, N, C) este cea din fișa de teren; „(?)” = citire nesigură pe scan.</p></div></div>
+        <div class="panel" style="margin-top:16px"><h3>Probe <span class="n">${f.probe.filter(p=>p[2]==='N').length} netulburate · ${f.probe.filter(p=>p[2]==='T').length} tulburate</span></h3>
+          <div class="tblwrap" style="border:0;max-height:330px"><table class="tbl"><thead><tr><th>Interval [m]</th><th>Tip</th><th>Strat</th></tr></thead><tbody>
+          ${f.probe.map(([a,b,k])=>{ const st=f.strate.find(x=>x[0]<=(a+b)/2&&(a+b)/2<x[1]); return `<tr><td class="num">${n2(a)} – ${n2(b)}</td><td>${k==='N'?'<span class="nt">netulburată</span>':'<span class="nt tu">tulburată</span>'}</td><td style="font-size:12.5px">${st?esc(st[3]):''}</td></tr>`; }).join('')}</tbody></table></div>
+          ${f.spt.length?`<div class="in" style="font-size:13.5px;border-top:1px solid var(--line-2)"><b>SPT:</b> ${f.spt.map(s=>`${n2(s.de)}–${n2(s.la)} m: N = ${s.N} (${esc(s.lovituri)})`).join('; ')}</div>`:''}</div>
         <div class="panel" style="margin-top:16px"><h3>Mini-hartă</h3><div id="minimap" style="height:300px"></div></div>
       </div>
     </div>
-    <section class="block" style="border:0"><div class="sec-h"><h2>Fișa de teren (scan)</h2><span class="n">${esc(D.surse.foraje.split(':')[0])}</span></div>
-      <div class="fisa"><a class="img" href="${f.fisa}" target="_blank" rel="noopener"><img loading="lazy" src="${f.fisa}" alt="Fișa forajului ${f.id}"></a>
-      <div class="probe-empty">Transcrierea din stânga a fost făcută de pe randări mărite ale scanului; în caz de neconcordanță, prevalează fișa originală.</div></div></section>`;
+    ${f.poze&&f.poze.length?`<section class="block" style="border:0"><div class="sec-h"><h2>Fotografii – instalația și lăzile de carote</h2><span class="n">${f.poze.length} imagini · din fișa primară</span></div>
+      <div class="gal" id="gal">${f.poze.map((p,k)=>`<a href="${p.src}" class="${p.w>p.h?'land':''}" data-k="${k}"><img loading="lazy" src="${p.thumb}" alt="Foraj ${f.id} – ${esc(p.cap)}"><span class="cap">${f.id} · ${esc(p.cap)}</span></a>`).join('')}</div></section>`:''}
+    <section class="block" style="border:0;padding-top:0"><div class="sec-h"><h2>Fișa primară a forajului</h2><span class="n">SC GEOSOND SA · GEO5 Stratigrafie</span></div>
+      <div class="fisa"><a class="img" href="${f.fisa}" target="_blank" rel="noopener"><img loading="lazy" src="${f.fisa}" alt="Fișa primară a forajului ${f.id}"></a>
+      <div class="probe-empty">${esc(D.surse.foraje)}<br><br>Simboluri: netulburată = interval de 0,30–0,50 m, tulburată = 0,10 m. Coordonatele X, Y, Z nu sunt completate în fișă – forajul e reprezentat în centrul turbinei.</div></div></section>`;
   miniMap(document.getElementById('minimap'), T.lat, T.lon, 18);
+  const gal=document.getElementById('gal'); if(gal) gal.onclick=e=>{ const a=e.target.closest('a'); if(!a) return; e.preventDefault(); openLB(f.poze.map(p=>({src:p.src,cap:`Foraj ${f.id} · ${p.cap}`})), +a.dataset.k); };
 }
 
 /* ============================ LIGHTBOX + ROUTER ============================ */

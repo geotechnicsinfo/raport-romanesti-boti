@@ -39,6 +39,7 @@ def ring(x, y, r, w):
 def main():
     ap = argparse.ArgumentParser()
     for k in ('cpt', 'foraje', 'turbine', 'plan', 'dem', 'out'): ap.add_argument('--' + k, required=True)
+    ap.add_argument('--gpkg', default='romanesti_3d.gpkg')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     tr = Transformer.from_crs('EPSG:4326', 'EPSG:3844', always_xy=True)
@@ -75,7 +76,7 @@ def main():
     gT = {t: z_at(*p) for t, p in turb.items()}
     ZT = {t: g + LIFT for t, g in gT.items()}
     crs = 'EPSG:3844'
-    gp = os.path.join(a.out, 'romanesti_3d.gpkg')
+    gp = os.path.join(a.out, a.gpkg)
     if os.path.exists(gp): os.remove(gp)
 
     # ---------- puncte ----------
@@ -158,7 +159,7 @@ def main():
     gpd.GeoDataFrame(et, crs=crs).to_file(gp, layer='etichete', driver='GPKG')
 
     meta = {'extent': [x0, y0, x1, y1], 'turbine': {t: {'x': turb[t][0], 'y': turb[t][1], 'teren': round(gT[t], 2), 'Z0': round(ZT[t], 2)} for t in turb},
-            'lift': LIFT, 'dem': os.path.basename(demp)}
+            'lift': LIFT, 'dem': os.path.basename(demp), 'gpkg': a.gpkg}
     json.dump(meta, open(os.path.join(a.out, 'scena.json'), 'w'), indent=1)
     print('scris', gp, len(col), 'prisme;', 'teren turbine:', {t: round(v, 1) for t, v in gT.items()})
 

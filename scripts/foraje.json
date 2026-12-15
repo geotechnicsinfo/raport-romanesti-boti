@@ -1,57 +1,1046 @@
 {
- "_sursa": "Fișe manuscrise de teren, scanate CamScanner: 'CamScanner 08-12-2026 11.34.pdf' (T6) și 'CamScanner 10-12-2026 18.04.pdf' (T5, T7, T8). Transcriere verificată pe randări mărite ale scanurilor; '(?)' = citire nesigură.",
+ "_sursa": "Fișele primare ale forajelor (GEO5 Stratigrafie), SC GEOSOND SA – „Fisa primara - T - Test de teren - o pagina (numar. 4).pdf”, proiect PARC EOLIAN GTX IASI, contract 1950_74_GTX_IASI, metodă: carotaj continuu; întocmit ing. Bogdan Ioniță, verificat ing. Alexandru Teofilescu. Descrierile sunt preluate din fișe (diacriticele adăugate la transcriere).",
  "foraje": [
-  {"id":"T5","turbina":"T5","data":"2026-12-08","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
-   "fisa":"fise/T5.jpg",
-   "strate":[
-    [0.00,0.50,"sv","Sol vegetal"],
-    [0.50,5.00,"loess","Praf argilos, gălbui, loess"],
-    [5.00,15.00,"arg_praf","Argilă prăfoasă, cafenie, vârtoasă la tare"],
-    [15.00,15.50,"nisip_arg","Nisip argilos, gălbui, mediu"],
-    [15.50,22.00,"arg_nis","Argilă nisipoasă, cafenie, vârtoasă la tare, cu calcar degradat"],
-    [22.00,27.70,"nisip_arg","Nisip argilos, cafeniu-gălbui, îndesat"],
-    [27.70,30.00,"arg_marn","Argilă marnoasă, cenușie, tare"]],
-   "probe":{"N":"3, 6, 9, 12, 15, 18 (?), 21","T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14 (?), 16, 17, 19, 20, 21 (?), 23, 25, 26, 27, 28","C":"24, 29 (?), 30"},
-   "spt":[{"de":26.50,"la":26.95,"lovituri":"19-22-32"}],
-   "obs":"Limitele 15,50–22,00 și 22,00–27,70 m sunt scrise peste o valoare corectată în fișă (citite 22,00)."},
-  {"id":"T6","turbina":"T6","data":"2026-12-07","adancime":30.0,"nh":18.00,"nh_obs":"NH după 12 h: 18,00 m",
-   "fisa":"fise/T6.jpg",
-   "strate":[
-    [0.00,0.50,"sv","Sol vegetal"],
-    [0.50,7.60,"loess","Praf argilos, cafeniu, cu aspect loessoid"],
-    [7.60,12.00,"arg_praf","Argilă prăfoasă, cafenie, plastic vârtoasă"],
-    [12.00,28.00,"arg_praf_l","Argilă prăfoasă, cafenie, cu intercalații de argilă prăfoasă cenușie și lentile de nisip fin gălbui (0–5 cm), vârtoasă la tare"],
-    [28.00,30.00,"arg_marn","Argilă marnoasă, cenușie, vârtoasă la tare"]],
-   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15, 18, 21, 24, 27","C":"30"},
-   "spt":[], "obs":null},
-  {"id":"T7","turbina":"T7","data":"2026-12-09","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
-   "fisa":"fise/T7.jpg",
-   "strate":[
-    [0.00,0.30,"sv","Sol vegetal"],
-    [0.30,1.00,"loess","Praf argilos, cafeniu, loess"],
-    [1.00,5.60,"loess","Praf argilos, cafeniu-gălbui, loess"],
-    [5.60,19.70,"arg_nis","Argilă nisipoasă, cafeniu-gălbuie, cu calcar degradat, vârtoasă la tare"],
-    [19.70,30.00,"arg_marn","Argilă marnoasă, cenușie, cu lentile de nisip argilos cenușiu, tare"]],
-   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15, 21","C":"18, 24, 27, 30"},
-   "spt":[], "obs":null},
-  {"id":"T8","turbina":"T8","data":"2026-12-10","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
-   "fisa":"fise/T8.jpg",
-   "strate":[
-    [0.00,0.30,"sv","Sol vegetal"],
-    [0.30,1.10,"loess","Praf argilos, brun, loess"],
-    [1.10,7.00,"loess","Praf argilos, cafeniu-gălbui, loess"],
-    [7.00,15.50,"arg_praf_l","Argilă prăfoasă, cafenie, cu intercalații cenușii, calcar degradat și lentile de nisip gălbui, vârtoasă la tare"],
-    [15.50,30.00,"arg_marn","Argilă marnoasă, cenușie, cu lentile de nisip fin cenușiu, tare"]],
-   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15","C":"18, 21, 24, 27, 30"},
-   "spt":[], "obs":null}
+  {
+   "id": "T5",
+   "turbina": "T5",
+   "data": "2026-12-08",
+   "adancime": 30.0,
+   "nh": null,
+   "nh_obs": "fișa nu consemnează nivel hidrostatic",
+   "fisa": "fise/T5.jpg",
+   "strate": [
+    [
+     0.0,
+     0.5,
+     "sv",
+     "Sol vegetal"
+    ],
+    [
+     0.5,
+     5.0,
+     "loess",
+     "Praf argilos gălbui, loess"
+    ],
+    [
+     5.0,
+     15.0,
+     "arg_praf",
+     "Argilă prăfoasă cafenie, vârtoasă la tare"
+    ],
+    [
+     15.0,
+     15.5,
+     "nisip_arg",
+     "Nisip argilos gălbui, mediu"
+    ],
+    [
+     15.5,
+     22.0,
+     "arg_nis",
+     "Argilă nisipoasă cafenie, cu calcar degradat, vârtoasă la tare"
+    ],
+    [
+     22.0,
+     27.7,
+     "nisip_arg",
+     "Nisip argilos cafeniu-gălbui, îndesat"
+    ],
+    [
+     27.7,
+     30.0,
+     "arg_marn",
+     "Argilă marnoasă cenușie, tare"
+    ]
+   ],
+   "probe": [
+    [
+     0.9,
+     1.0,
+     "T"
+    ],
+    [
+     1.9,
+     2.0,
+     "T"
+    ],
+    [
+     2.5,
+     3.0,
+     "N"
+    ],
+    [
+     3.9,
+     4.0,
+     "T"
+    ],
+    [
+     4.9,
+     5.0,
+     "T"
+    ],
+    [
+     5.5,
+     6.0,
+     "N"
+    ],
+    [
+     6.9,
+     7.0,
+     "T"
+    ],
+    [
+     7.9,
+     8.0,
+     "T"
+    ],
+    [
+     8.5,
+     9.0,
+     "N"
+    ],
+    [
+     9.9,
+     10.0,
+     "T"
+    ],
+    [
+     10.9,
+     11.0,
+     "T"
+    ],
+    [
+     11.5,
+     12.0,
+     "N"
+    ],
+    [
+     12.9,
+     13.0,
+     "T"
+    ],
+    [
+     13.9,
+     14.0,
+     "T"
+    ],
+    [
+     14.5,
+     15.0,
+     "N"
+    ],
+    [
+     15.9,
+     16.0,
+     "T"
+    ],
+    [
+     16.9,
+     17.0,
+     "T"
+    ],
+    [
+     17.5,
+     18.0,
+     "N"
+    ],
+    [
+     18.9,
+     19.0,
+     "T"
+    ],
+    [
+     19.9,
+     20.0,
+     "T"
+    ],
+    [
+     20.5,
+     21.0,
+     "N"
+    ],
+    [
+     21.9,
+     22.0,
+     "T"
+    ],
+    [
+     22.9,
+     23.0,
+     "T"
+    ],
+    [
+     23.7,
+     24.0,
+     "N"
+    ],
+    [
+     24.9,
+     25.0,
+     "T"
+    ],
+    [
+     25.9,
+     26.0,
+     "T"
+    ],
+    [
+     26.9,
+     27.0,
+     "T"
+    ],
+    [
+     27.9,
+     28.0,
+     "T"
+    ],
+    [
+     28.7,
+     29.0,
+     "N"
+    ],
+    [
+     29.7,
+     30.0,
+     "N"
+    ]
+   ],
+   "spt": [
+    {
+     "de": 26.5,
+     "la": 26.95,
+     "N": 54,
+     "lovituri": "19-22-32"
+    }
+   ],
+   "obs": "SPT: N = 54 lovituri / 30 cm în fișa tipizată; loviturile 19-22-32 (26,50–26,95 m) din fișa de teren manuscrisă.",
+   "fisa_pdf_pagina": 1,
+   "metoda": "carotaj continuu",
+   "poze": [
+    {
+     "src": "photos/foraje/T5_foraj.jpg",
+     "thumb": "photos/foraje/t_T5_foraj.jpg",
+     "w": 1200,
+     "h": 1515,
+     "cap": "instalația de foraj pe amplasament"
+    },
+    {
+     "src": "photos/foraje/T5_LD1.jpg",
+     "thumb": "photos/foraje/t_T5_LD1.jpg",
+     "w": 1342,
+     "h": 772,
+     "cap": "lada de carote LD1 (0–5 m)"
+    },
+    {
+     "src": "photos/foraje/T5_LD2.jpg",
+     "thumb": "photos/foraje/t_T5_LD2.jpg",
+     "w": 1265,
+     "h": 718,
+     "cap": "lada de carote LD2 (5–10 m)"
+    },
+    {
+     "src": "photos/foraje/T5_LD3.jpg",
+     "thumb": "photos/foraje/t_T5_LD3.jpg",
+     "w": 1241,
+     "h": 713,
+     "cap": "lada de carote LD3 (10–15 m)"
+    },
+    {
+     "src": "photos/foraje/T5_LD4.jpg",
+     "thumb": "photos/foraje/t_T5_LD4.jpg",
+     "w": 1263,
+     "h": 724,
+     "cap": "lada de carote LD4 (15–20 m)"
+    },
+    {
+     "src": "photos/foraje/T5_LD5.jpg",
+     "thumb": "photos/foraje/t_T5_LD5.jpg",
+     "w": 1301,
+     "h": 756,
+     "cap": "lada de carote LD5 (20–25 m)"
+    },
+    {
+     "src": "photos/foraje/T5_LD6.jpg",
+     "thumb": "photos/foraje/t_T5_LD6.jpg",
+     "w": 1209,
+     "h": 711,
+     "cap": "lada de carote LD6 (25–30 m)"
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "turbina": "T6",
+   "data": "2026-12-07",
+   "adancime": 30.0,
+   "nh": 18.0,
+   "nh_obs": "NH stabilizat 18,00 m",
+   "fisa": "fise/T6.jpg",
+   "strate": [
+    [
+     0.0,
+     0.5,
+     "sv",
+     "Sol vegetal"
+    ],
+    [
+     0.5,
+     7.6,
+     "loess",
+     "Praf argilos cafeniu, cu aspect loessoid"
+    ],
+    [
+     7.6,
+     12.0,
+     "arg_praf",
+     "Argilă prăfoasă cafenie, plastic vârtoasă"
+    ],
+    [
+     12.0,
+     28.6,
+     "arg_praf_l",
+     "Argilă prăfoasă cafenie, cu intercalații de argilă prăfoasă cenușie și lentile de nisip fin gălbui (0–5 cm), vârtoasă la tare"
+    ],
+    [
+     28.6,
+     30.0,
+     "arg_marn",
+     "Argilă marnoasă cenușie, vârtoasă la tare"
+    ]
+   ],
+   "probe": [
+    [
+     0.9,
+     1.0,
+     "T"
+    ],
+    [
+     1.9,
+     2.0,
+     "T"
+    ],
+    [
+     2.5,
+     3.0,
+     "N"
+    ],
+    [
+     3.9,
+     4.0,
+     "T"
+    ],
+    [
+     4.9,
+     5.0,
+     "T"
+    ],
+    [
+     5.5,
+     6.0,
+     "N"
+    ],
+    [
+     6.9,
+     7.0,
+     "T"
+    ],
+    [
+     7.9,
+     8.0,
+     "T"
+    ],
+    [
+     8.5,
+     9.0,
+     "N"
+    ],
+    [
+     9.9,
+     10.0,
+     "T"
+    ],
+    [
+     10.9,
+     11.0,
+     "T"
+    ],
+    [
+     11.5,
+     12.0,
+     "N"
+    ],
+    [
+     12.9,
+     13.0,
+     "T"
+    ],
+    [
+     13.9,
+     14.0,
+     "T"
+    ],
+    [
+     14.5,
+     15.0,
+     "N"
+    ],
+    [
+     15.9,
+     16.0,
+     "T"
+    ],
+    [
+     16.9,
+     17.0,
+     "T"
+    ],
+    [
+     17.5,
+     18.0,
+     "N"
+    ],
+    [
+     18.9,
+     19.0,
+     "T"
+    ],
+    [
+     19.9,
+     20.0,
+     "T"
+    ],
+    [
+     20.5,
+     21.0,
+     "N"
+    ],
+    [
+     21.9,
+     22.0,
+     "T"
+    ],
+    [
+     22.9,
+     23.0,
+     "T"
+    ],
+    [
+     23.5,
+     24.0,
+     "N"
+    ],
+    [
+     24.9,
+     25.0,
+     "T"
+    ],
+    [
+     25.9,
+     26.0,
+     "T"
+    ],
+    [
+     26.5,
+     27.0,
+     "N"
+    ],
+    [
+     27.9,
+     28.0,
+     "T"
+    ],
+    [
+     28.9,
+     29.0,
+     "T"
+    ],
+    [
+     29.7,
+     30.0,
+     "N"
+    ]
+   ],
+   "spt": [],
+   "obs": null,
+   "fisa_pdf_pagina": 6,
+   "metoda": "carotaj continuu",
+   "poze": [
+    {
+     "src": "photos/foraje/T6_foraj.jpg",
+     "thumb": "photos/foraje/t_T6_foraj.jpg",
+     "w": 1200,
+     "h": 1483,
+     "cap": "instalația de foraj pe amplasament"
+    },
+    {
+     "src": "photos/foraje/T6_LD1.jpg",
+     "thumb": "photos/foraje/t_T6_LD1.jpg",
+     "w": 1261,
+     "h": 722,
+     "cap": "lada de carote LD1 (0–5 m)"
+    },
+    {
+     "src": "photos/foraje/T6_LD2.jpg",
+     "thumb": "photos/foraje/t_T6_LD2.jpg",
+     "w": 1384,
+     "h": 786,
+     "cap": "lada de carote LD2 (5–10 m)"
+    },
+    {
+     "src": "photos/foraje/T6_LD3.jpg",
+     "thumb": "photos/foraje/t_T6_LD3.jpg",
+     "w": 1184,
+     "h": 666,
+     "cap": "lada de carote LD3 (10–15 m)"
+    },
+    {
+     "src": "photos/foraje/T6_LD4.jpg",
+     "thumb": "photos/foraje/t_T6_LD4.jpg",
+     "w": 1301,
+     "h": 720,
+     "cap": "lada de carote LD4 (15–20 m)"
+    },
+    {
+     "src": "photos/foraje/T6_LD5.jpg",
+     "thumb": "photos/foraje/t_T6_LD5.jpg",
+     "w": 1251,
+     "h": 721,
+     "cap": "lada de carote LD5 (20–25 m)"
+    },
+    {
+     "src": "photos/foraje/T6_LD6.jpg",
+     "thumb": "photos/foraje/t_T6_LD6.jpg",
+     "w": 1158,
+     "h": 675,
+     "cap": "lada de carote LD6 (25–30 m)"
+    }
+   ]
+  },
+  {
+   "id": "T7",
+   "turbina": "T7",
+   "data": "2026-12-09",
+   "adancime": 30.0,
+   "nh": null,
+   "nh_obs": "fișa nu consemnează nivel hidrostatic",
+   "fisa": "fise/T7.jpg",
+   "strate": [
+    [
+     0.0,
+     0.3,
+     "sv",
+     "Sol vegetal"
+    ],
+    [
+     0.3,
+     1.0,
+     "loess",
+     "Praf argilos cafeniu, loess"
+    ],
+    [
+     1.0,
+     5.6,
+     "loess",
+     "Praf argilos cafeniu-gălbui, loess"
+    ],
+    [
+     5.6,
+     19.7,
+     "arg_nis",
+     "Argilă nisipoasă cafenie-gălbuie, cu calcar degradat, vârtoasă la tare"
+    ],
+    [
+     19.7,
+     30.0,
+     "arg_marn",
+     "Argilă marnoasă cenușie, cu lentile de nisip argilos cenușiu, tare"
+    ]
+   ],
+   "probe": [
+    [
+     0.9,
+     1.0,
+     "T"
+    ],
+    [
+     1.9,
+     2.0,
+     "T"
+    ],
+    [
+     2.5,
+     3.0,
+     "N"
+    ],
+    [
+     3.9,
+     4.0,
+     "T"
+    ],
+    [
+     4.9,
+     5.0,
+     "T"
+    ],
+    [
+     5.5,
+     6.0,
+     "N"
+    ],
+    [
+     6.9,
+     7.0,
+     "T"
+    ],
+    [
+     7.9,
+     8.0,
+     "T"
+    ],
+    [
+     8.5,
+     9.0,
+     "N"
+    ],
+    [
+     9.9,
+     10.0,
+     "T"
+    ],
+    [
+     10.9,
+     11.0,
+     "T"
+    ],
+    [
+     11.5,
+     12.0,
+     "N"
+    ],
+    [
+     12.9,
+     13.0,
+     "T"
+    ],
+    [
+     13.9,
+     14.0,
+     "T"
+    ],
+    [
+     14.5,
+     15.0,
+     "N"
+    ],
+    [
+     15.9,
+     16.0,
+     "T"
+    ],
+    [
+     16.9,
+     17.0,
+     "T"
+    ],
+    [
+     17.7,
+     18.0,
+     "N"
+    ],
+    [
+     18.9,
+     19.0,
+     "T"
+    ],
+    [
+     19.9,
+     20.0,
+     "T"
+    ],
+    [
+     20.5,
+     21.0,
+     "N"
+    ],
+    [
+     21.9,
+     22.0,
+     "T"
+    ],
+    [
+     22.9,
+     23.0,
+     "T"
+    ],
+    [
+     23.7,
+     24.0,
+     "N"
+    ],
+    [
+     24.9,
+     25.0,
+     "T"
+    ],
+    [
+     25.9,
+     26.0,
+     "T"
+    ],
+    [
+     26.7,
+     27.0,
+     "N"
+    ],
+    [
+     27.9,
+     28.0,
+     "T"
+    ],
+    [
+     28.9,
+     29.0,
+     "T"
+    ],
+    [
+     29.7,
+     30.0,
+     "N"
+    ]
+   ],
+   "spt": [],
+   "obs": null,
+   "fisa_pdf_pagina": 11,
+   "metoda": "carotaj continuu",
+   "poze": [
+    {
+     "src": "photos/foraje/T7_foraj.jpg",
+     "thumb": "photos/foraje/t_T7_foraj.jpg",
+     "w": 1200,
+     "h": 1574,
+     "cap": "instalația de foraj pe amplasament"
+    },
+    {
+     "src": "photos/foraje/T7_LD1.jpg",
+     "thumb": "photos/foraje/t_T7_LD1.jpg",
+     "w": 1214,
+     "h": 711,
+     "cap": "lada de carote LD1 (0–5 m)"
+    },
+    {
+     "src": "photos/foraje/T7_LD2.jpg",
+     "thumb": "photos/foraje/t_T7_LD2.jpg",
+     "w": 1269,
+     "h": 729,
+     "cap": "lada de carote LD2 (5–10 m)"
+    },
+    {
+     "src": "photos/foraje/T7_LD3.jpg",
+     "thumb": "photos/foraje/t_T7_LD3.jpg",
+     "w": 1252,
+     "h": 724,
+     "cap": "lada de carote LD3 (10–15 m)"
+    },
+    {
+     "src": "photos/foraje/T7_LD4.jpg",
+     "thumb": "photos/foraje/t_T7_LD4.jpg",
+     "w": 1185,
+     "h": 684,
+     "cap": "lada de carote LD4 (15–20 m)"
+    },
+    {
+     "src": "photos/foraje/T7_LD5.jpg",
+     "thumb": "photos/foraje/t_T7_LD5.jpg",
+     "w": 1203,
+     "h": 694,
+     "cap": "lada de carote LD5 (20–25 m)"
+    },
+    {
+     "src": "photos/foraje/T7_LD6.jpg",
+     "thumb": "photos/foraje/t_T7_LD6.jpg",
+     "w": 1258,
+     "h": 720,
+     "cap": "lada de carote LD6 (25–30 m)"
+    }
+   ]
+  },
+  {
+   "id": "T8",
+   "turbina": "T8",
+   "data": "2026-12-10",
+   "adancime": 30.0,
+   "nh": null,
+   "nh_obs": "fișa nu consemnează nivel hidrostatic",
+   "fisa": "fise/T8.jpg",
+   "strate": [
+    [
+     0.0,
+     0.3,
+     "sv",
+     "Sol vegetal"
+    ],
+    [
+     0.3,
+     1.1,
+     "loess",
+     "Praf argilos brun, loess"
+    ],
+    [
+     1.1,
+     7.0,
+     "loess",
+     "Praf argilos cafeniu-gălbui, loess"
+    ],
+    [
+     7.0,
+     15.5,
+     "arg_praf_l",
+     "Argilă prăfoasă cafenie, cu intercalații cenușii, calcar degradat și lentile de nisip gălbui, vârtoasă la tare"
+    ],
+    [
+     15.5,
+     30.0,
+     "arg_marn",
+     "Argilă marnoasă cenușie, cu lentile de nisip fin cenușiu, tare"
+    ]
+   ],
+   "probe": [
+    [
+     0.9,
+     1.0,
+     "T"
+    ],
+    [
+     1.9,
+     2.0,
+     "T"
+    ],
+    [
+     2.5,
+     3.0,
+     "N"
+    ],
+    [
+     3.9,
+     4.0,
+     "T"
+    ],
+    [
+     4.9,
+     5.0,
+     "T"
+    ],
+    [
+     5.5,
+     6.0,
+     "N"
+    ],
+    [
+     6.9,
+     7.0,
+     "T"
+    ],
+    [
+     7.9,
+     8.0,
+     "T"
+    ],
+    [
+     8.5,
+     9.0,
+     "N"
+    ],
+    [
+     9.9,
+     10.0,
+     "T"
+    ],
+    [
+     10.9,
+     11.0,
+     "T"
+    ],
+    [
+     11.5,
+     12.0,
+     "N"
+    ],
+    [
+     12.9,
+     13.0,
+     "T"
+    ],
+    [
+     13.9,
+     14.0,
+     "T"
+    ],
+    [
+     14.5,
+     15.0,
+     "N"
+    ],
+    [
+     15.9,
+     16.0,
+     "T"
+    ],
+    [
+     16.9,
+     17.0,
+     "T"
+    ],
+    [
+     17.7,
+     18.0,
+     "N"
+    ],
+    [
+     18.9,
+     19.0,
+     "T"
+    ],
+    [
+     19.9,
+     20.0,
+     "T"
+    ],
+    [
+     20.7,
+     21.0,
+     "N"
+    ],
+    [
+     21.9,
+     22.0,
+     "T"
+    ],
+    [
+     22.9,
+     23.0,
+     "T"
+    ],
+    [
+     23.7,
+     24.0,
+     "N"
+    ],
+    [
+     24.9,
+     25.0,
+     "T"
+    ],
+    [
+     25.9,
+     26.0,
+     "T"
+    ],
+    [
+     26.7,
+     27.0,
+     "N"
+    ],
+    [
+     27.9,
+     28.0,
+     "T"
+    ],
+    [
+     28.9,
+     29.0,
+     "T"
+    ],
+    [
+     29.7,
+     30.0,
+     "N"
+    ]
+   ],
+   "spt": [],
+   "obs": null,
+   "fisa_pdf_pagina": 16,
+   "metoda": "carotaj continuu",
+   "poze": [
+    {
+     "src": "photos/foraje/T8_foraj.jpg",
+     "thumb": "photos/foraje/t_T8_foraj.jpg",
+     "w": 1200,
+     "h": 1512,
+     "cap": "instalația de foraj pe amplasament"
+    },
+    {
+     "src": "photos/foraje/T8_LD1.jpg",
+     "thumb": "photos/foraje/t_T8_LD1.jpg",
+     "w": 1248,
+     "h": 721,
+     "cap": "lada de carote LD1 (0–5 m)"
+    },
+    {
+     "src": "photos/foraje/T8_LD2.jpg",
+     "thumb": "photos/foraje/t_T8_LD2.jpg",
+     "w": 1238,
+     "h": 690,
+     "cap": "lada de carote LD2 (5–10 m)"
+    },
+    {
+     "src": "photos/foraje/T8_LD3.jpg",
+     "thumb": "photos/foraje/t_T8_LD3.jpg",
+     "w": 1208,
+     "h": 697,
+     "cap": "lada de carote LD3 (10–15 m)"
+    },
+    {
+     "src": "photos/foraje/T8_LD4.jpg",
+     "thumb": "photos/foraje/t_T8_LD4.jpg",
+     "w": 1301,
+     "h": 780,
+     "cap": "lada de carote LD4 (15–20 m)"
+    },
+    {
+     "src": "photos/foraje/T8_LD5.jpg",
+     "thumb": "photos/foraje/t_T8_LD5.jpg",
+     "w": 1194,
+     "h": 701,
+     "cap": "lada de carote LD5 (20–25 m)"
+    },
+    {
+     "src": "photos/foraje/T8_LD6.jpg",
+     "thumb": "photos/foraje/t_T8_LD6.jpg",
+     "w": 1258,
+     "h": 713,
+     "cap": "lada de carote LD6 (25–30 m)"
+    }
+   ]
+  }
  ],
- "litologie":{
-  "sv":{"nume":"Sol vegetal","culoare":"#5B4636"},
-  "loess":{"nume":"Praf argilos loessoid","culoare":"#E6CD8E"},
-  "arg_praf":{"nume":"Argilă prăfoasă","culoare":"#B98A55"},
-  "arg_praf_l":{"nume":"Argilă prăfoasă cu intercalații cenușii și lentile de nisip","culoare":"#A8875F"},
-  "arg_nis":{"nume":"Argilă nisipoasă (cu calcar degradat)","culoare":"#C9A06A"},
-  "nisip_arg":{"nume":"Nisip argilos","culoare":"#F0D27A"},
-  "arg_marn":{"nume":"Argilă marnoasă, cenușie","culoare":"#8C98A4"}
+ "litologie": {
+  "sv": {
+   "nume": "Sol vegetal",
+   "culoare": "#5B4636"
+  },
+  "loess": {
+   "nume": "Praf argilos loessoid",
+   "culoare": "#E6CD8E"
+  },
+  "arg_praf": {
+   "nume": "Argilă prăfoasă",
+   "culoare": "#B98A55"
+  },
+  "arg_praf_l": {
+   "nume": "Argilă prăfoasă cu intercalații cenușii și lentile de nisip",
+   "culoare": "#A8875F"
+  },
+  "arg_nis": {
+   "nume": "Argilă nisipoasă (cu calcar degradat)",
+   "culoare": "#C9A06A"
+  },
+  "nisip_arg": {
+   "nume": "Nisip argilos",
+   "culoare": "#F0D27A"
+  },
+  "arg_marn": {
+   "nume": "Argilă marnoasă, cenușie",
+   "culoare": "#8C98A4"
+  }
  }
 }

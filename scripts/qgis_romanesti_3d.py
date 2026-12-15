@@ -87,7 +87,7 @@ def run():
     prj.clear()
     crs = QgsCoordinateReferenceSystem('EPSG:3844')
     prj.setCrs(crs)
-    gpkg = os.path.join(BASE, 'romanesti_3d.gpkg')
+    gpkg = os.path.join(BASE, sc.get('gpkg', 'romanesti_3d.gpkg'))
 
     def vl(name, title=None, subset=None):
         lyr = QgsVectorLayer(f'{gpkg}|layername={name}', title or name, 'ogr')
