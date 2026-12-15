@@ -351,7 +351,7 @@ ul.notes li{margin:5px 0}
         <div class="sec-h"><h2>Centralizator CPT</h2>
           <div class="right"><button class="btn" id="btn-csv">Descarcă CSV</button><button class="btn" onclick="window.print()">Tipărește</button></div></div>
         <div class="tblwrap"><table class="tbl" id="tbl"></table></div>
-        <div class="sec-h" style="margin-top:22px"><h2>Note și ipoteze</h2></div>
+        <div class="sec-h" style="margin-top:22px"><h2>Note</h2></div>
         <ul class="notes" id="notes"></ul>
       </div>
     </section>
@@ -489,7 +489,7 @@ function renderCPT(){
   const ml=CPT.reduce((s,t)=>s+t.adancime,0);
   document.getElementById('cpt-cnt').textContent = `${CPT.length} teste executate din ${PLAN.length} proiectate · ${n2(ml)} m`;
   const M=D.cpt.meta;
-  document.getElementById('cpt-intro').innerHTML = `Echipament: ${esc(M.echipament)}. Câte 3 penetrări în jurul fiecărei turbine (CPT &lt;turbină&gt;/&lt;nr&gt;). Bara verticală = clasificarea SBT (Robertson), mini-profilul = q<sub>c</sub> mediu pe benzi de 1 m (0–10 MPa, 0–30 m). Citirile descărcate la schimbarea tijelor au fost corectate (lista în fișa fiecărui test).`;
+  document.getElementById('cpt-intro').innerHTML = `Echipament: ${esc(M.echipament)}. Câte 3 penetrări în jurul fiecărei turbine (CPT &lt;turbină&gt;/&lt;nr&gt;). Bara verticală = clasificarea SBT (Robertson), mini-profilul = q<sub>c</sub> mediu pe benzi de 1 m (0–10 MPa, 0–30 m). Citirile descărcate la schimbarea tijelor au fost corectate.`;
   document.getElementById('cpt-groups').innerHTML = TUR.map(T => {
     const cp=cptOf(T.id), pl=PLAN.filter(p=>p.turbina===T.id), f=forOf(T.id);
     return `<div class="turb"><h3>${T.id}</h3><span class="n">${cp.length} / ${pl.length} CPT${cp.length?' · '+n2(cp.reduce((s,t)=>s+t.adancime,0))+' m · '+[...new Set(cp.map(t=>fmtDate(t.data)))].join(', '):''}</span>${f?`<a class="fl" href="#/foraj/${f.id}">Foraj ${f.id} →</a>`:''}</div>
@@ -538,12 +538,8 @@ function exportCSV(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='Romanesti_lot1_CPT.csv'; a.click();
 }
 function renderNotes(){
-  const S=D.surse, M=D.cpt.meta;
   const it = [
-    `Interpretarea CPT: ${esc(M.ipoteze)}`,
-    `Corecția citirilor la schimbarea tijelor: la fiecare pauză de avans (viteză &lt; 0,05 cm/s) se verifică ultima citire dinainte și prima de după; citirea e înlocuită prin interpolare liniară dacă q<sub>c</sub> &lt; 95 % sau f<sub>s</sub> &lt; 88 % din valoarea extrapolată din 4 citiri vecine. Valorile originale și corectate sunt listate în fișa fiecărui test.`,
     `CPT 6/1 a fost executat cu piezoconul de 15 cm² (u<sub>2</sub>); conul a rămas blocat în teren la 25,81 m prin frecare pe tije, iar exportul nu s-a salvat – datele au fost refăcute din fișierele brute Geo-Explorer, cu metoda verificată pe teste de referință ale aceluiași con. CPT 6/2 și 6/3: con electric de 10 cm² fără canal u<sub>2</sub>.`,
-    esc(S.cpt_pozitii), esc(S.cpt_proiectate), esc(S.turbine), esc(S.foraje)+' Pozițiile forajelor sunt considerate în centrul turbinelor (coordonatele nu sunt completate în fișe).', esc(S.cote), esc(S.animatie),
   ];
   document.getElementById('notes').innerHTML = it.map(x=>`<li>${x}</li>`).join('');
 }
@@ -610,8 +606,6 @@ function renderCPTDetail(sl){
       <div style="color:var(--ink-2)">${fmtDateL(t.data)} · ${t.ora_start||''}${t.ora_final?' – '+t.ora_final:''}<br>turbina <b>${esc(t.turbina)}</b> · ${n1(t.fata_de_centru.d)} m de centru, azimut ${t.fata_de_centru.az}°<br><span class="mono">${esc(D.proiect.proiect)}</span></div>
       <div class="pn"><a class="${prev?'':'dis'}" href="#/cpt/${prev?prev.slug:''}">‹ ${prev?esc(prev.id):''}</a><a class="${next?'':'dis'}" href="#/cpt/${next?next.slug:''}">${next?esc(next.id):''} ›</a></div>
     </div>
-    ${t.motiv_oprire?`<div class="note">Test oprit la ${n2(t.adancime)} m: ${esc(t.motiv_oprire)}.</div>`:''}
-    ${t.nota?`<div class="note info">${esc(t.nota)}</div>`:''}
     <div class="meta">
       <div class="kv"><span>Adâncime</span><b>${n2(t.adancime)} m</b><div class="sm">${t.sumar.n_puncte} citiri · pas 1 cm (afișat 5 cm)</div></div>
       <div class="kv"><span>q<sub>c</sub> mediu / max</span><b>${n2(t.sumar.qc_med)} / ${n2(t.sumar.qc_max)} MPa</b><div class="sm">f<sub>s</sub> mediu ${n1(t.sumar.fs_med)} kPa · R<sub>f</sub> ${n2(t.sumar.Rf_med)} %</div></div>
@@ -628,7 +622,6 @@ function renderCPTDetail(sl){
       ${f?`<div class="ch"><h4>Foraj <small>${f.id}</small></h4>${forajSVG(f,dep,{W:110,labels:false})}</div>`:''}
     </div>
     <div class="sbt-leg">${Object.keys(CJ.meta.sbt).filter(k=>t.straturi_sbt.some(s=>s.zona==k)).map(k=>`<span><i style="background:${CJ.meta.sbt_culori[k]}"></i>${k} – ${esc(CJ.meta.sbt[k])}</span>`).join('')}${f?`<span style="color:var(--ink-3)">· ultima coloană: forajul ${f.id} (fișă), aceeași scară</span>`:''}</div>
-    <p class="src">${esc(CJ.meta.ipoteze)}</p>
     <div class="cols" style="margin-top:18px;grid-template-columns:1fr 1fr">
       <div>
         <div class="panel"><h3>Straturi după SBT (Robertson) <span class="n">${t.straturi_sbt.length} straturi · min. 0,40 m</span></h3>
@@ -640,9 +633,6 @@ function renderCPTDetail(sl){
       </div>
       <div>
         <div class="panel"><h3>Mini-hartă</h3><div id="minimap" style="height:320px"></div></div>
-        <div class="panel" style="margin-top:16px"><h3>Citiri corectate la schimbarea tijelor <span class="n">${t.corectii.length} din ${t.n_pauze} pauze</span></h3>
-          <div class="tblwrap" style="border:0;max-height:360px"><table class="tbl"><thead><tr><th>z [m]</th><th>Poziție</th><th>q<sub>c</sub> orig. → corect. [MPa]</th><th>f<sub>s</sub> orig. → corect. [kPa]</th></tr></thead><tbody>
-          ${t.corectii.map(c=>`<tr><td class="num">${n2(c.z)}</td><td style="font-size:12.5px">${esc(c.pozitie)}</td><td class="num">${n2(c.qc[0])} → ${n2(c.qc[1])}</td><td class="num">${n1(c.fs[0])} → ${n1(c.fs[1])}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</tbody></table></div></div>
         <div class="panel" style="margin-top:16px"><h3>Fișier sursă</h3><div class="in" style="font-size:13px;color:var(--ink-2)">Export Geo-Explorer <span class="mono">${esc(t.fisier)}</span> (test ${esc(t.test_nr)}, operator ${esc(t.operator||'—')}). Date corectate, pas 1 cm: <a href="${t.date_txt}" download>${esc(t.date_txt.split('/').pop())}</a> (Depth / q<sub>c</sub> / f<sub>s</sub> / u<sub>2</sub>, format import CPeT-IT).</div></div>
       </div>
     </div>
