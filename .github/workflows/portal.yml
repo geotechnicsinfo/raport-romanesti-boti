@@ -1,0 +1,41 @@
+# Publică raportul în portalul clienților: https://geolab.ro/client/
+# Urcă fișierele prin FTPS în ~/rapoarte/geosond/romanesti/ pe hostingul geolab.ro.
+# Are nevoie de două secrete în repo (Settings → Secrets and variables → Actions):
+#   PORTAL_FTP_USER, PORTAL_FTP_PASSWORD  (contul FTP limitat la folderul rapoarte)
+name: Publicare în portalul geolab.ro
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portal
+  cancel-in-progress: false
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.PORTAL_FTP_PASSWORD != '' }}
+    steps:
+      - name: Datele FTP lipsesc
+        if: env.HAS_FTP != 'true'
+        run: echo "::notice::Portalul nu e actualizat - lipsesc secretele PORTAL_FTP_USER și PORTAL_FTP_PASSWORD."
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+      - name: Urcare în ~/rapoarte/geosond/romanesti/
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: xhosting35.xservers.net
+          protocol: ftps
+          username: ${{ secrets.PORTAL_FTP_USER }}
+          password: ${{ secrets.PORTAL_FTP_PASSWORD }}
+          server-dir: geosond/romanesti/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            scripts/**
+            **/*.md
+            _lucrare.json
