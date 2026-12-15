@@ -1,0 +1,4 @@
+fisier;id;turbina;nr;lat_gps;lon_gps;sursa_coord;motiv_oprire;obs
+82-61.csv;CPT 6/1;T6;1;47.236528;27.342944;GPS teren (eticheta foto: N47°14'11,5" E27°20'34,6");Conul s-a blocat în teren (frecare pe tije) și a rămas în teren;Date refăcute din fișierele brute Geo-Explorer 82.L61 + 82.061 (exportul .csv nu s-a mai salvat); refacerea a fost verificată pe testele 12-09 și 14-17 ale aceluiași con (identic octet cu octet).
+82-62.csv;CPT 6/2;T6;2;47.236333;27.342972;GPS teren (eticheta foto: N47°14'10,8" E27°20'34,7");;
+82-63.csv;CPT 6/3;T6;3;47.236417;27.343222;GPS teren (eticheta foto: N47°14'11,1" E27°20'35,6");;

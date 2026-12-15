@@ -1,0 +1,57 @@
+{
+ "_sursa": "Fișe manuscrise de teren, scanate CamScanner: 'CamScanner 08-12-2026 11.34.pdf' (T6) și 'CamScanner 10-12-2026 18.04.pdf' (T5, T7, T8). Transcriere verificată pe randări mărite ale scanurilor; '(?)' = citire nesigură.",
+ "foraje": [
+  {"id":"T5","turbina":"T5","data":"2026-12-08","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
+   "fisa":"fise/T5.jpg",
+   "strate":[
+    [0.00,0.50,"sv","Sol vegetal"],
+    [0.50,5.00,"loess","Praf argilos, gălbui, loess"],
+    [5.00,15.00,"arg_praf","Argilă prăfoasă, cafenie, vârtoasă la tare"],
+    [15.00,15.50,"nisip_arg","Nisip argilos, gălbui, mediu"],
+    [15.50,22.00,"arg_nis","Argilă nisipoasă, cafenie, vârtoasă la tare, cu calcar degradat"],
+    [22.00,27.70,"nisip_arg","Nisip argilos, cafeniu-gălbui, îndesat"],
+    [27.70,30.00,"arg_marn","Argilă marnoasă, cenușie, tare"]],
+   "probe":{"N":"3, 6, 9, 12, 15, 18 (?), 21","T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14 (?), 16, 17, 19, 20, 21 (?), 23, 25, 26, 27, 28","C":"24, 29 (?), 30"},
+   "spt":[{"de":26.50,"la":26.95,"lovituri":"19-22-32"}],
+   "obs":"Limitele 15,50–22,00 și 22,00–27,70 m sunt scrise peste o valoare corectată în fișă (citite 22,00)."},
+  {"id":"T6","turbina":"T6","data":"2026-12-07","adancime":30.0,"nh":18.00,"nh_obs":"NH după 12 h: 18,00 m",
+   "fisa":"fise/T6.jpg",
+   "strate":[
+    [0.00,0.50,"sv","Sol vegetal"],
+    [0.50,7.60,"loess","Praf argilos, cafeniu, cu aspect loessoid"],
+    [7.60,12.00,"arg_praf","Argilă prăfoasă, cafenie, plastic vârtoasă"],
+    [12.00,28.00,"arg_praf_l","Argilă prăfoasă, cafenie, cu intercalații de argilă prăfoasă cenușie și lentile de nisip fin gălbui (0–5 cm), vârtoasă la tare"],
+    [28.00,30.00,"arg_marn","Argilă marnoasă, cenușie, vârtoasă la tare"]],
+   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15, 18, 21, 24, 27","C":"30"},
+   "spt":[], "obs":null},
+  {"id":"T7","turbina":"T7","data":"2026-12-09","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
+   "fisa":"fise/T7.jpg",
+   "strate":[
+    [0.00,0.30,"sv","Sol vegetal"],
+    [0.30,1.00,"loess","Praf argilos, cafeniu, loess"],
+    [1.00,5.60,"loess","Praf argilos, cafeniu-gălbui, loess"],
+    [5.60,19.70,"arg_nis","Argilă nisipoasă, cafeniu-gălbuie, cu calcar degradat, vârtoasă la tare"],
+    [19.70,30.00,"arg_marn","Argilă marnoasă, cenușie, cu lentile de nisip argilos cenușiu, tare"]],
+   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15, 21","C":"18, 24, 27, 30"},
+   "spt":[], "obs":null},
+  {"id":"T8","turbina":"T8","data":"2026-12-10","adancime":30.0,"nh":null,"nh_obs":"fișa nu consemnează apă",
+   "fisa":"fise/T8.jpg",
+   "strate":[
+    [0.00,0.30,"sv","Sol vegetal"],
+    [0.30,1.10,"loess","Praf argilos, brun, loess"],
+    [1.10,7.00,"loess","Praf argilos, cafeniu-gălbui, loess"],
+    [7.00,15.50,"arg_praf_l","Argilă prăfoasă, cafenie, cu intercalații cenușii, calcar degradat și lentile de nisip gălbui, vârtoasă la tare"],
+    [15.50,30.00,"arg_marn","Argilă marnoasă, cenușie, cu lentile de nisip fin cenușiu, tare"]],
+   "probe":{"T":"1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29","N":"3, 6, 9, 12, 15","C":"18, 21, 24, 27, 30"},
+   "spt":[], "obs":null}
+ ],
+ "litologie":{
+  "sv":{"nume":"Sol vegetal","culoare":"#5B4636"},
+  "loess":{"nume":"Praf argilos loessoid","culoare":"#E6CD8E"},
+  "arg_praf":{"nume":"Argilă prăfoasă","culoare":"#B98A55"},
+  "arg_praf_l":{"nume":"Argilă prăfoasă cu intercalații cenușii și lentile de nisip","culoare":"#A8875F"},
+  "arg_nis":{"nume":"Argilă nisipoasă (cu calcar degradat)","culoare":"#C9A06A"},
+  "nisip_arg":{"nume":"Nisip argilos","culoare":"#F0D27A"},
+  "arg_marn":{"nume":"Argilă marnoasă, cenușie","culoare":"#8C98A4"}
+ }
+}
